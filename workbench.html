@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>First Light · Nexum Corpus</title>
+<style>body{background:radial-gradient(ellipse at top left,#331e20,#101014 55%);color:#faf0dd;max-width:670px;margin:auto;padding:6vw;font:17px/1.5 system-ui}h1{font:clamp(53px,9vw,88px) Georgia;margin:20px 0}header,output{color:coral;font:15px monospace;letter-spacing:1px}section{border-top:1px solid #63443e;margin-top:32px}input,button,textarea{box-sizing:border-box;border:1px solid #74534b;color:inherit;background:#191718;padding:12px;font:inherit;border-radius:6px;width:100%;margin:6px 0}button{background:coral;color:#211515;font-weight:bold;cursor:pointer}textarea{height:120px}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<header>◒  ///  NEXUM CORPUS</header><h1>First Light</h1>Local only. Take a copy of your notes before you leave.
+<section><h2>01　Find the frame</h2><label>Seconds<input type=number min=0 step=any value=6.37 id=t></label><label>Frames per second<input type=number min=0 step=any value=30 id=f></label><output id=o></output></section>
+<section><h2>02　Fold the names</h2>One person enters two unsigned readings. A second person picks one before the order is revealed.
+<div id=entries><label>First<textarea id=a></textarea></label><label>Second<textarea id=b></textarea></label><button id=fold>Shuffle & hide the order</button></div>
+<div id=pair hidden><pre id=one></pre><pre id=two></pre><button id=reveal>Reveal the order</button></div><output id=result></output></section>
+<section><h2>03　Pass it on</h2><label>Choice<input id=choice></label><label>Evidence<input id=evidence></label><label>Open question<input id=question></label><button id=card>Make a card</button><textarea id=out aria-label="Card to copy" readonly></textarea></section>
+<script>
+const el=id=>document.getElementById(id),val=id=>el(id).value.trim()
+function frame(){let x=+val('t')*+val('f');el('o').textContent=val('t')&&x>=0&&+val('f')>0&&Number.isSafeInteger(Math.round(x))?'Nearest frame (from zero)  '+Math.round(x):'Check the time and frame rate.'}
+el('t').oninput=el('f').oninput=frame;frame()
+let flip
+el('fold').onclick=()=>{if(!val('a')||!val('b')){el('result').textContent='Enter both readings.';return}
+flip=Math.random()<.5;el('one').textContent='A — '+val(flip?'b':'a');el('two').textContent='B — '+val(flip?'a':'b');el('result').textContent='';el('entries').hidden=true;el('pair').hidden=false}
+el('reveal').onclick=()=>{el('result').textContent=flip?'A was second. B was first.':'A was first. B was second.';el('entries').hidden=false;el('pair').hidden=true}
+el('card').onclick=()=>{el('out').value=['choice','evidence','question'].map(k=>k.toUpperCase()+'  /  '+(val(k)||'open')).join('\n');el('out').select()}
+</script></html>
