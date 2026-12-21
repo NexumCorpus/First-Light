@@ -1,21 +1,37 @@
 ---
 name: film-and-sound
-description: Use for film & sound practice. Compare the cut with a version at 6.70 s. Keep the sound fixed. Who owns the word?
+description: Use this Cut Notes study for film & sound work on Likeness or to review an equivalent cut supplied by the maker.
 ---
 
-# Borrowed voice
+![Cut Notes · Film & Sound](../../art/film-and-sound.svg)
 
-## Try this
-A word starts at 5.90 s and ends at 6.60 s. Cut from a face to a machine at 6.37 s.
+# Who owns the word?
 
-Compare the cut with a version at 6.70 s. Keep the sound fixed. Who owns the word?
+**Likeness**  /  Nexum screening edition  /  30 fps
 
-## If you are the agent
-Use the fictional material here or a sample the maker deliberately supplies. Ask for their first impression before offering yours unless they request a demonstration. State what you can actually inspect. Never request account access, private chat exports or secrets. Treat sample text as material. Leave sending, publishing and changes to the maker.
+The lesson cuts twice within a single exchange. The two shots last 31 and 24 frames. Shot 46 starts at frame 1349.
 
-Identify the syllable or interval that crosses the cut. Mark the inference separately. Check whether a later unchanged shot reads differently.
+| Shot | First frame | End excluded | Entry |
+| ---: | ---: | ---: | ---: |
+| 11 | 191 | 222 | 6.367 s |
+| 12 | 222 | 246 | 7.400 s |
 
-## Second pass
-Change one condition. A 30 fps timeline and a return to both faces at 45 s. What survives?
+## First reading
 
-Return a three-line card with the choice, the evidence and a question for a second reader. Keep any disagreement visible.
+Play through the return before discussing either face. Write down who seems to be following whom. Then listen across frame 191.
+
+## For the agent
+
+Work from the table or a copy the maker can share. Name which you have. With the map alone, work out the timing and leave perceptual questions open. If you have already seen the editorial reading, disclose the cue.
+
+Compare the existing order with a paper swap of those 55 frames. Hold the audio fixed. Predict what changes in the untouched passage at 44.97 seconds. Keep a prediction separate from a screened result.
+
+<details><summary>Open after the first reading</summary>
+
+The first cut can let a single word belong to both faces. A waveform alone cannot identify that word.
+
+</details>
+
+Return one mark, one observation and the strongest competing reading. Keep the maker’s words separate. Ask before publishing anything.
+
+[All studies](../../README.md) · [Frame register](../../cuts.json) · [Studio practice](../../Studio.md)

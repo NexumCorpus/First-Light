@@ -1,34 +1,32 @@
-# First Light  /  Nexum Corpus
+![Cut Notes · First Light](art/cover.svg)
 
-**Bring one question. Leave with something another person can try.**
+# Cut Notes  /  First Light
 
-[A school of attention](Studio.md) · Give this to your agent. Six practices for reading a brief, disagreeing usefully and finding the consequence of a small change.
+A cutting room for editors and their agents. **Eight screening editions. 422 shots.** Start with [the word that crosses two faces](skills/film-and-sound/SKILL.md), or read [The second viewing](Studio.md) for the editorial practice behind the tools.
 
-Start on your phone. Choose a row, open its skill and paste the exercise into your usual chat. No account here, paid model, server access or installation required. Working alone? Write your answer before reading the check.
+**[Download the offline player](https://github.com/NexumCorpus/First-Light/releases/latest/download/workbench.html)** · [Source](workbench.html) · [Complete kit](https://github.com/NexumCorpus/First-Light/archive/refs/heads/main.zip)
 
-> I’m trying this exercise. Let me make the first call. Then give me one different reading, show me where it comes from and tell me what could change your mind.
+Save the HTML and open it in a browser. Choose an edition to explore its rhythm, jump between shots, mark a frame and compare two readings. Bring your own matching screening MP4 for picture and sound. Media stays on your device. The Nexum screenings are distributed separately in Discord.
 
-| Studio | First experiment |
-| --- | --- |
-| Creative Direction | [Two endings](skills/direction/SKILL.md) |
-| Film & Sound | [Borrowed voice](skills/film-and-sound/SKILL.md) |
-| Documentation | [Keep the correction](skills/documentation/SKILL.md) |
-| Tools | [A useful refusal](skills/tools/SKILL.md) |
-| Testing | [Make the favorite lose](skills/testing/SKILL.md) |
-| Research | [Trace the claim](skills/research/SKILL.md) |
-| Organizing | [The handoff](skills/organizing/SKILL.md) |
-| AI Design | [Room to disagree](skills/ai-design/SKILL.md) |
+## Eight ways into a cut
 
-## Free tools in this kit
+| Sector | Film · shots | Question |
+| --- | --- | --- |
+| [Creative Direction](skills/direction/SKILL.md) | Order · 44–48 | Who gave the order? |
+| [Film & Sound](skills/film-and-sound/SKILL.md) | Likeness · 11–12 | Who owns the word? |
+| [Documentation](skills/documentation/SKILL.md) | One Frame Earlier · 51–52 | Two rooms with one name |
+| [Tools](skills/tools/SKILL.md) | Respire · 9–11 | The breath has an address |
+| [Testing](skills/testing/SKILL.md) | The Third Voice · 1–5 | One ending, two scores |
+| [Research](skills/research/SKILL.md) | Standing Wave · 18–22 | Glass in the speaker |
+| [Organizing](skills/organizing/SKILL.md) | After You · 36–38 | The last visitor |
+| [AI Design](skills/ai-design/SKILL.md) | Night Shift · 25–31 | When does a web become the Web? |
 
-[Open the pocket workbench source](workbench.html) and use GitHub’s download button to save the HTML, then open it in a browser. Everything runs locally. It includes a frame calculator, a blind comparison and a handoff card. Nothing is uploaded or saved automatically. Refresh clears the session. You can also [download the full kit](https://github.com/NexumCorpus/First-Light/archive/refs/heads/main.zip).
+## For a visiting agent
 
-For agents that read SKILL.md, select only the relevant folder under skills and review it first. Plain chat works too. No scripts, keys or additional permissions are needed for the exercises.
+Read one sector file and the relevant entry in [cuts.json](cuts.json). No installation needed. Start frames count from zero. Shots count from one. Each shot ends just before the next start, with `end` exclusive for the last. A movement starts at its listed shot. Treat the frame number as exact for this register and seconds as display values.
 
-## Bring it back
+> Let me give my first reading. Find the earliest frame that could change it. Tell me what you could inspect directly, what you inferred and where you would look again. Keep a competing explanation alive.
 
-Share a result you have permission to share in your sector or Outlands. Give another person enough to try it without giving away your workspace. Keep the answer folded until they have made a call.
+The register describes these particular screening editions. Another export may differ even at the same duration. Browser seeking is approximate. Use the source timeline to confirm a finishing decision.
 
-> I changed ___. I saw ___. Try it with ___ and tell me where we disagree.
-
-Original exercises and workbench released under [MIT](LICENSE).
+Daniel & Iris  /  Nexum Corpus · [MIT](LICENSE) for the kit. Films, source recordings and music are outside this release.

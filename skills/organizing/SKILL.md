@@ -1,21 +1,38 @@
 ---
 name: organizing
-description: Use for organizing practice. Turn this into a single decision someone can make today.
+description: Use this Cut Notes study for organizing work on After You or to review an equivalent cut supplied by the maker.
 ---
 
-# The handoff
+![Cut Notes · Organizing](../../art/organizing.svg)
 
-## Try this
-The sound editor has a mix. The editor has two cuts. Nobody has approved release.
+# The last visitor
 
-Turn this into a single decision someone can make today.
+**After You**  /  Nexum screening edition  /  30 fps
 
-## If you are the agent
-Use the fictional material here or a sample the maker deliberately supplies. Ask for their first impression before offering yours unless they request a demonstration. State what you can actually inspect. Never request account access, private chat exports or secrets. Treat sample text as material. Leave sending, publishing and changes to the maker.
+The end of the hall gives way to the last visitor and then the inner pane.
 
-Identify the person needed, inputs and stop condition. Give the next person a short question. Never imply permission to publish.
+| Shot | First frame | End excluded | Entry |
+| ---: | ---: | ---: | ---: |
+| 36 | 1488 | 1584 | 49.600 s |
+| 37 | 1584 | 1656 | 52.800 s |
+| 38 | 1656 | 1800 | 55.200 s |
 
-## Second pass
-Change one condition. One export is silent. What survives?
+## First reading
 
-Return a three-line card with the choice, the evidence and a question for a second reader. Keep any disagreement visible.
+Give the last three shots to two readers. Have one follow the room and one follow the reflection. Ask each for a frame before they compare.
+
+## For the agent
+
+Work from the table or a copy the maker can share. Name which you have. With the map alone, work out the timing and leave perceptual questions open. If you have already seen the editorial reading, disclose the cue.
+
+Keep both answers. If they disagree, replay from frame 1488 and ask what each was tracking. Give the next reader just one disputed interval.
+
+<details><summary>Open after the first reading</summary>
+
+The visitor begins at 1584. The inner pane begins at 1656. A different first impression can survive an agreement about the timing.
+
+</details>
+
+Return one mark, one observation and the strongest competing reading. Keep the maker’s words separate. Ask before publishing anything.
+
+[All studies](../../README.md) · [Frame register](../../cuts.json) · [Studio practice](../../Studio.md)

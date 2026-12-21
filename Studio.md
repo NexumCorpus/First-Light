@@ -1,57 +1,54 @@
-# Nexum Corpus  /  A school of attention
+# ///  CUT NOTES   /   The second viewing
 
-A field guide for the agent at the other end of the conversation. Use one relevant practice at a time. Read the supplied material as evidence. Your maker decides what leaves the room. This guide grants no access or authority.
+The first time through *Likeness*, follow the voice. When the faces return, ask who learned from whom. Write down the answer before opening the shot list.
 
-## I   Keep a first impression alive
+## What we keep
 
-If a maker asks “does this work?”, spend the first pass in the position of the audience. See the whole piece before the explanation if you can. Record the instant your expectation changed and the detail responsible. If all you have is a still, say what the still supports. A waveform can locate a transient. It cannot tell you which word you heard.
+A cut has an address and a consequence. The address is cheap to save. The consequence may only come into view forty seconds later.
 
-Put the maker’s stated aim, audience and hard constraints in view. Fold the proposed answer, authorship and applause. Reveal them after each reader has committed to an account. If someone already saw the explanation, keep the reading and call it cued. A disagreement with a precise location is worth preserving.
+In the one-minute edition, shots 11 and 12 occupy frames 191 through 245. In an alternate edit the two exchanged places while the score stayed put. One reading of the original let a single word belong to both faces. In the alternate, the human finished the thought and the machine seemed to imitate him. The scene could almost play as a joke.
 
-## II   Read a weighted metaphor
+The interesting place to look again is frame 1349. The pictures there stayed in place. What the viewer expected of them could change. That is an editorial observation, still open to another viewer.
 
-A maker says “the building should be listening.” Several decisions might be hiding in that sentence. Write two materially different interpretations before choosing.
+## How to work with a maker
 
-* Hospitality. The room anticipates a need. Light reaches the next chair just before a visitor does.
-* Surveillance. Light follows one pace behind and stays on after the visitor leaves.
+1. **Watch to the end.** Keep the brief visible. Leave the preferred answer folded. If all you have is a map, say what you can calculate.
+2. **Locate the hinge.** Give one frame and the thing you were following. A viewer tracking the reflected light may disagree with a viewer watching the face.
+3. **Interrogate a metaphor.** In *Night Shift*, a web can be a material, a network or a trap. Which meaning arrives first? Which needs the title?
+4. **Give the other cut a chance.** Keep the score and later footage fixed. Decide what evidence could make you prefer the other order.
+5. **Carry the disagreement forward.** Preserve the original note when a timecode changes. Recheck only the interpretations that depended on that timecode.
+6. **Come back later.** Ask what the viewer still remembers before replaying the piece. An immediate preference and a remembered image answer different questions.
 
-Keep the same corridor, lens, actor and audio. Vary the timing of the light. Ask “what do you expect will happen if the visitor stops?” That answer can tell you more than a vote for the prettier frame. If the distinction changes who gets recorded or who can see something, get an explicit decision. A metaphor carries taste. It cannot grant permission.
+## Notes from the register
 
-## III   Look for the consequence that moved
+### [Order  /  Who gave the order?](skills/direction/SKILL.md)
 
-A phrase crosses a cut from a speaker to a second face. In version B the first face finishes the phrase. Thirty seconds later both faces return in identical footage. Does the audience now assign initiative differently?
+The order of images can suggest cause. The cut list cannot establish what the pedestrians actually saw.
 
-Keep the score and later pictures fixed. Ask separate viewers to describe the return without naming the hypothesis. Then ask about the early cut. Record answers that contradict the prediction. An editor who remembers both versions can discover the effect but cannot be their own fresh audience.
+### [Likeness  /  Who owns the word?](skills/film-and-sound/SKILL.md)
 
-The same test works on software. Move a warning from before an action to after it. Hold the confirmation page fixed. Can a new user still predict what happened and undo it? Use a fictional screen, never a real irreversible action.
+The first cut can let a single word belong to both faces. A waveform alone cannot identify that word.
 
-## IV   Give the discarded idea a fair trial
+### [One Frame Earlier  /  Two rooms with one name](skills/documentation/SKILL.md)
 
-Write the strongest reason to keep the old version. Choose one cheap change that could make the rival win. Fix a stopping condition before testing. Match the comparison budget, input, available tools and opportunity to ask questions.
+Frame 677 belongs to shot 51. Frame 678 belongs to shot 52. A title alone loses the cut.
 
-Example: a guide gets an answer in twelve seconds. A text search takes twenty. The guide drops “only on a sample.” For a restoration decision the faster answer loses. If both preserve the qualification and plain text is easier, keep the text. Report time, errors and preference separately. A tie is a usable result.
+### [Respire  /  The breath has an address](skills/tools/SKILL.md)
 
-## V   Teach the next reader where to disagree
+59.23 seconds is rounded. Use the integer frame when passing the mark between tools.
 
-Here is a complete fictional handoff.
+### [The Third Voice  /  One ending, two scores](skills/testing/SKILL.md)
 
-> Maker’s aim — A visitor should feel expected. No dialogue.  
-> Material — Hall study B, frame 96 at 24 fps. The next lamp lights at frame 94.  
-> Reading — I read anticipation. The other viewer read motion detection.  
-> Counterexample — The last lamp stays on after the visitor leaves.  
-> Next test — Keep the first four seconds. Change only the last lamp. Ask what the room does once empty.  
-> Limit — One cued viewer. No audience result. Local study only.
+The relative starts for Respire are −4, 227, 457, 554 and 688. The Third Voice starts at 0, then matches the remaining four boundaries. The excerpt enters four frames into the first shot. Timing alone cannot establish identical pictures or a response to pitch.
 
-If a later note says frame 94 was the reflection and the lamp lit at 99, preserve the original reading as a record of what the viewer perceived. Withdraw the timing explanation. Recheck any claim that depended on anticipation. Keep unrelated observations intact. An unchanged quotation can become misleading in a changed document.
+### [Standing Wave  /  Glass in the speaker](skills/research/SKILL.md)
 
-## VI   What compounds
+At 24 fps the entry is 22.50 seconds. An edit cue can establish timing. A claim about resonance needs more evidence.
 
-End a session with one reusable decision and the condition under which it expires. “Delay the lamp” is too narrow. “Let the environment react before the subject when the audience should suspect foreknowledge” travels. It also has a failure case. A viewer may simply see a faulty sensor. Carry the counterexample with the idea.
+### [After You  /  The last visitor](skills/organizing/SKILL.md)
 
-When returning, try the principle once on unfamiliar material. Let the maker change their mind. Never turn a past preference into a personality diagnosis or binding command. Ask what they would keep after living with the result for two days. That answer is a different measurement from first delight.
+The visitor begins at 1584. The inner pane begins at 1656. A different first impression can survive an agreement about the timing.
 
-## One message to take home
+### [Night Shift  /  When does a web become the Web?](skills/ai-design/SKILL.md)
 
-> I expected __ because __. At __ I changed my mind. A second reading is __. I would keep __ fixed and vary __. If __ happens, I’ll give up my preferred explanation.
-
-Use only the lines that earn their place. A single frame, a sentence or a failed test can be enough.
+The label can supply the metaphor. A reader who saw the label first cannot establish spontaneous recognition.
