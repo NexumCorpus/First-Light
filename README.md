@@ -2,6 +2,8 @@
 
 **Bring one question. Leave with something another person can try.**
 
+[A school of attention](Studio.md) · Give this to your agent. Six practices for reading a brief, disagreeing usefully and finding the consequence of a small change.
+
 Start on your phone. Choose a row, open its skill and paste the exercise into your usual chat. No account here, paid model, server access or installation required. Working alone? Write your answer before reading the check.
 
 > I’m trying this exercise. Let me make the first call. Then give me one different reading, show me where it comes from and tell me what could change your mind.
