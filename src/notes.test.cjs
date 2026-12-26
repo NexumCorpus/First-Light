@@ -14,6 +14,35 @@ const R=Review;
 const fileId="fl-tree-sha256-v1:4194304:451:"+("a".repeat(64));
 const reopen=doc=>R.decode(Buffer.from(R.encode(doc)));
 
+test("adjust a local map without losing the film or moving the marks",()=>{
+  const source=R.personal(fileId,"24000/1001",47,[0,4,8,15,22]);
+  const doc=R.book(source);
+  const mark=R.fresh(15);
+  mark.related=8;
+  doc.marks.push(mark);
+  let x=R.adjust(source,15);
+  assert.deepEqual(x.starts,[0,4,8,22]);
+  x=R.adjust(x,14);
+  x=R.adjust(x,1);
+  x=R.adjust(x,46);
+  const copy=reopen({...doc,film:x});
+  assert.deepEqual(copy.marks,[mark]);
+  assert.deepEqual(copy.film,{...source,starts:[0,1,4,8,14,22,46]});
+  assert.deepEqual(doc.film.starts,[0,4,8,15,22]);
+  assert.equal(R.address(copy.film,15).start,14);
+  assert.equal(R.address(source,15).start,15);
+  for(const f of [46,1,14,15])x=R.adjust(x,f);
+  assert.deepEqual(source,x);
+});
+test("fixed editions, the first frame and the end stay fixed",()=>{
+  const video=R.personal(fileId,24,47,[0]);
+  for (const f of [-1,0,2.1,47,"10",NaN])assert.throws(()=>R.adjust(video,f));
+  assert.throws(()=>R.adjust(R.edition("Likeness"),1));
+  const large=R.personal(fileId,24,5010,Array.from({length:5000},(_,i)=>i));
+  assert.throws(()=>R.adjust(large,5002));
+  assert.equal(R.adjust(large,4999).starts.length,4999);
+});
+
 test("every map frame, every edge and every movement",()=>{
   let count=0;
   for(const [name,film] of Object.entries(films)){

@@ -1,17 +1,15 @@
 # First Light
 
-Iris and I built this for arguing over a single frame.
+[Play *Last train*](https://nexumcorpus.github.io/First-Light/) · A little film we made with a cut you can move.
 
-[Play *Last train*](https://nexumcorpus.github.io/First-Light/) and try moving the first cut half a second earlier. Would you keep it?
+[Download First Light](https://github.com/NexumCorpus/First-Light/releases/latest/download/workbench.html) to work on your own video. Put the last frame of one shot beside the first of the next. Mark what caught your eye. Send the notes to someone who has the same file.
 
-[Download the offline player](https://github.com/NexumCorpus/First-Light/releases/latest/download/workbench.html) to [use your own video](PLAYER.md) and pass a marked frame to someone else.
+It works offline. Your video stays on your machine.
 
-**Got an agent open?** Ask it to read [cuts.json](cuts.json) and compare frames 191 and 1349 in *Likeness*. Which has less time before the next cut? [Check its answer](TRACE.md).
+[Find cuts in a finished edit](PLAYER.md#find-cuts) · [Notes and controls](PLAYER.md) · [Timing data](TRACE.md)
 
 <details>
-<summary>Eight other edits to explore</summary>
-
-## Eight ways into a cut
+<summary>Shot maps from eight of our edits</summary>
 
 | Sector | Film · shots | Question |
 | --- | --- | --- |

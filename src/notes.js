@@ -36,6 +36,14 @@
     return {kind:"video", name:"My video", source:"local/1", fps:rate, end, starts,
       movements:[[1,"Local video"]], media};
   }
+  function adjust(film, frame) {
+    if (film.kind!=="video" || !Number.isInteger(frame) || frame<=0 || frame>=film.end)
+      throw new Error("Only interior frames of your own video can change.");
+    const starts=film.starts.slice(), here=address(film,frame);
+    if(here.start===frame) starts.splice(here.shot-1,1);
+    else starts.splice(here.shot,0,frame);
+    return personal(film.media,film.fps,film.end,starts);
+  }
   function parseStarts(source) {
     if (source.length>60000) throw new Error("Shot list is too long.");
     const items = source.trim() ? source.trim().split(/[,\s]+/) : [];
@@ -143,7 +151,7 @@
       "Frames count from 0. Shot ends are exclusive. No video or audio attached."];
     if(film.kind==="drawing") msg.push("Last train · first cut at frame "+film.starts[1]+".");
     if(film.kind==="map") msg.push("Map SHA-256 "+film.source);
-    if(film.kind==="video") msg.push("Frame rate supplied by the editor. Preview timing is approximate.");
+    if(film.kind==="video") msg.push("Local shot map. Check the cuts and frame rate. Preview timing is approximate.");
     for(const [i,x] of marks.entries()) {
       msg.push((i?"B":"A")+" · frame "+x.frame+" · shot "+x.shot+" ["+x.start+", "+x.end+
         ") · "+x.name+" +"+x.intoMovement+"f · "+(x.next===null?"last shot":"next cut in "+(x.next-x.frame)+"f"));
@@ -168,5 +176,5 @@
     return lines.join("\n").trim();
   }
   globalThis.Review = Object.freeze({rates,textFields,maxMarks,maxText,maxBytes,fps,crossing,
-    edition,personal,parseStarts,address,fresh,book,validate,encode,decode,reveal,timing,card});
+    edition,personal,adjust,parseStarts,address,fresh,book,validate,encode,decode,reveal,timing,card});
 })();

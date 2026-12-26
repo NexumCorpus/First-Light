@@ -117,6 +117,7 @@
   }
   function toggle() { if(playing)stop(); else play(); }
   function closeMovie() {
+    if($("review").open)$("review").close();
     stop();
     pendingSeek=null;
     if(movieURL) {
@@ -245,6 +246,7 @@
     show("picture",sample);
     show("lesson",map);
     show("videoInfo",media);
+    show("reviewCuts",media && film.kind==="video" && film.end>1);
     show("recut",sample);
     show("warning",Boolean(film.media));
     if(film.media) {
@@ -462,6 +464,118 @@
     text("copied","");
     $("copy").showModal();
   }
+  // A correction lives in a draft until the viewer asks for a separate copy.
+  const review=$("review"), pair=[$("outgoing"),$("incoming")];
+  let draft=null, cursor=1, history=[], origin=null;
+  function reviewState(info="") {
+    const point=R.address(draft,cursor), on=point.start===cursor;
+    const prev=draft.starts[point.shot-(on?2:1)];
+    $("priorCut").disabled=!prev;
+    $("laterCut").disabled=point.next===null;
+    $("backOne").disabled=cursor<=1;
+    $("forthOne").disabled=cursor>=draft.end-1;
+    $("undoCut").disabled=!history.length;
+    $("keepCuts").disabled=JSON.stringify(draft.starts)===JSON.stringify(film.starts);
+    text("changeStart",on?"Remove cut":"Add cut");
+    text("reviewCount",(draft.starts.length-1)+" cuts · "+draft.fps+" fps");
+    text("fromLabel","F"+(cursor-1));
+    text("toLabel","F"+cursor);
+    text("reviewMsg",info||(on?"Shot "+(point.shot-1)+" to "+point.shot:"Inside shot "+point.shot));
+  }
+  function loadSide(i) {
+    if(!draft || !review.open || !pair[i].readyState)return;
+    const at=(cursor-1+i+.25)/rate;
+    pair[i].currentTime=Math.min(at,pair[i].duration-.0001);
+  }
+  for(const [i,v] of pair.entries()){
+    v.onloadedmetadata=()=>loadSide(i);
+    v.onseeked=()=>{
+      if(!draft || !review.open || v.seeking || Math.abs(v.currentTime*rate-(cursor-1+i+.25))>.5)return;
+      v.style.visibility="visible";
+    };
+    v.onerror=()=>{
+      if(!draft || !v.error)return;
+      review.close();
+      message("Couldn’t show both pictures. The original map is unchanged.");
+    };
+  }
+  function visitFrame(n,info) {
+    if(!draft || !Number.isInteger(n) || n<1 || n>=draft.end)return;
+    cursor=n;
+    reviewState(info);
+    for(const [i,v] of pair.entries()){
+      v.style.visibility="hidden";
+      loadSide(i);
+    }
+  }
+  function visitCut(direction) {
+    const a=R.address(draft,cursor);
+    visitFrame(direction>0?a.next:draft.starts[a.shot-(a.start===cursor?2:1)]);
+  }
+  function correct() {
+    if(!draft)return;
+    try{
+      const next=R.adjust(draft,cursor);
+      history.push(cursor);
+      draft=next;
+      reviewState((R.address(draft,cursor).start===cursor?"Added":"Removed")+" the cut at F"+cursor+".");
+    }catch(e){text("reviewMsg",e.message);}
+  }
+  click("reviewCuts",()=>{
+    if(!hasVideo() || film.kind!=="video" || film.end<2)return;
+    stop();
+    draft=film;
+    origin=session;
+    history=[];
+    review.showModal();
+    visitFrame(f || film.starts[1] || 1);
+    for(const v of pair)v.src=movieURL;
+  });
+  function releasePair(){
+    draft=origin=null;
+    history=[];
+    for(const v of pair){
+      v.removeAttribute("src");
+      v.load();
+    }
+  }
+  review.addEventListener("close",()=>{if(!review.open)releasePair();});
+  // The last clicked button may disable itself and return focus to the page.
+  window.addEventListener("keydown",e=>{
+    if(!review.open||e.altKey||e.ctrlKey||e.metaKey||!draft)return;
+    const d=e.key==="ArrowLeft"?-1:e.key==="ArrowRight"?1:0;
+    if(d){
+      e.preventDefault();
+      if(e.shiftKey)visitCut(d);else visitFrame(cursor+d);
+    }
+    if(e.key.toLowerCase()==="c"&&!e.repeat){e.preventDefault();correct();}
+  });
+  click("priorCut",()=>visitCut(-1));
+  click("laterCut",()=>visitCut(1));
+  click("backOne",()=>visitFrame(cursor-1));
+  click("forthOne",()=>visitFrame(cursor+1));
+  click("changeStart",correct);
+  click("undoCut",()=>{
+    const n=history.pop();
+    if(n===undefined)return;
+    draft=R.adjust(draft,n);
+    visitFrame(n,"Undid the change at F"+n+".");
+  });
+  click("quitCuts",()=>review.close());
+  click("keepCuts",()=>{
+    if(!draft || session!==origin || !hasVideo())return;
+    try{
+      const doc=R.validate({...session.doc,film:draft});
+      const item=added(doc,true);
+      item.at=cursor;
+      item.selected=session.selected;
+      item.option.text="My video · revised "+serial;
+      review.close();
+      switchTo(item);
+      dirtied();
+      message("New copy. Marks kept their frames. Save notes to keep this map.");
+    }catch(e){text("reviewMsg",e.message);}
+  });
   click("card",()=>exportText(true));
   click("brief",()=>exportText(false));
   click("copyNow",async()=>{

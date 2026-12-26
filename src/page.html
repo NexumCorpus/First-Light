@@ -71,6 +71,7 @@
         <button id="mark" class="hot" title="Mark this frame (M)"><span>＋ </span>Mark</button>
       </div>
       <div class="smallprint"><span id="position"></span><span id="length"></span></div>
+      <button id="reviewCuts" hidden>Check cuts side by side</button>
       <div class="gridtools">
         <details id="overview"><summary>Shot list</summary><div id="shotList"></div></details>
         <details id="jump"><summary>Go to a time</summary>
@@ -134,18 +135,45 @@
             <p id="result"></p>
           </details>
           <div class="row actions">
-            <button id="card">View card</button><button id="save">Save notes</button>
+            <button id="card">View card</button>
           </div>
         </div>
-        <button id="brief">Timing for an agent ↗</button>
+        <div class="row spread" id="exportRow">
+          <button id="brief">Timing for an agent ↗</button>
+          <button id="save">Save notes</button>
+        </div>
       </section>
       <p id="saved"></p>
     </aside>
   </div>
   <p role="status" id="status"></p>
-  <footer>First Light 2.0 <span>Offline · Save notes before closing</span></footer>
+  <footer>First Light 2.1 <span>Offline · Save notes before closing</span></footer>
 </main>
 
+<dialog id="review" aria-labelledby="reviewTitle">
+  <div class="kicker" id="reviewCount"></div>
+  <h2 id="reviewTitle">Check the cut</h2>
+  <div class="matched">
+    <figure><video id="outgoing" playsinline muted aria-label="Outgoing picture"></video>
+      <figcaption>Before <b id="fromLabel"></b></figcaption></figure>
+    <figure><video id="incoming" playsinline muted aria-label="Incoming picture"></video>
+      <figcaption>After <b id="toLabel"></b></figcaption></figure>
+  </div>
+  <div class="pairBar">
+    <button id="priorCut" title="Previous cut (Shift + Left)">‹ Cut</button>
+    <button id="backOne" title="One frame back (Left)" aria-label="One frame back">−1</button>
+    <button id="changeStart" class="hot" title="Add or remove a cut (C)">Add cut</button>
+    <button id="forthOne" title="One frame forward (Right)" aria-label="One frame forward">+1</button>
+    <button id="laterCut" title="Next cut (Shift + Right)">Cut ›</button>
+  </div>
+  <p id="reviewMsg" role="status"></p>
+  <p>Arrows step by frame. Shift jumps by cut. Press C to add or remove a cut. Check the exact frames in your editor.</p>
+  <div class="row">
+    <button id="undoCut">Undo</button>
+    <button id="quitCuts">Cancel</button>
+    <button id="keepCuts" class="hot">Keep a copy</button>
+  </div>
+</dialog>
 <dialog id="picker" aria-labelledby="openTitle">
   <button class="close" aria-label="Close">×</button>
   <h2 id="openTitle">Open video</h2>
@@ -178,6 +206,7 @@
 <dialog id="tips" aria-labelledby="tipsTitle">
   <button class="close" aria-label="Close">×</button>
   <h2 id="tipsTitle">First Light</h2>
+  <p>For your own footage, use <b>Check cuts side by side</b> to mark where shots start. If an agent ran <b>find_cuts.py</b>, use <b>Load notes</b> and <b>Reopen same file</b> first. Keep changes as a copy and save it.</p>
   <p>Try the three cuts of <em>Last train</em>. Each has its own notes. The other eight films come as shot maps. You can play their timing or link your own matching print.</p>
   <p>Space plays. Left and right step a frame. Hold Shift to jump shots. M makes a mark. The F box goes to a frame, counted from zero.</p>
   <p>Leave the marked frame, find another and choose <b>Compare with playhead</b>. A card keeps the pair. Timing for an agent leaves out your writing.</p>

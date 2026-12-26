@@ -8,6 +8,28 @@ Save [workbench.html](https://github.com/NexumCorpus/First-Light/releases/latest
 
 The **Cut maps** menu holds eight other edits. You can scrub their timing without any footage. To see and hear one, use **Link matching video**. The file must round to the expected frame count. Check the edit yourself. Two different films can have the same duration.
 
+## Find cuts
+
+For your own video, **Check cuts side by side** shows the pictures around a frame. The right picture starts the next shot when you press **Add cut**. Arrows move one frame. Shift with an arrow jumps to another cut. C adds or removes the boundary. Undo and Cancel stay inside this draft.
+
+**Keep a copy** puts your revised map in the menu. Existing marks keep their frame numbers. **Save notes** writes a JSON file, even with no marks. The movie itself stays untouched.
+
+### Start with a scan
+
+With Python 3.10+ and a current FFmpeg with `ffprobe` on PATH, [find_cuts.py](find_cuts.py) can prepare a first pass. Run it locally on a trusted movie. A new notes filename is required for each export.
+
+```sh
+python -I -B find_cuts.py film.mp4 --notes first-pass.json
+```
+
+Open the [player](https://github.com/NexumCorpus/First-Light/releases/latest/download/workbench.html), choose **Load notes**, then **Reopen same file** and pick the movie. Check the cuts and save your copy.
+
+Without `--notes`, it prints only a timing report on standard output. An agent can read `starts` (zero and the suggested incoming frame numbers) and `review_edges` (possible one-frame inserts left out of the map). `frames` is the exclusive end. Failure returns exit 2. In both modes the movie stays local.
+
+The scanner looks for jumps in brightness and color relative to nearby pictures. A flash may be an intentional shot. Fast motion can trigger a suggestion. A dissolve or a cut between similar pictures can pass unnoticed. A first pass makes no claim about what the editor meant.
+
+Scan limits are one constant-rate video stream, supported rate, zero start, up to 30 minutes, 120,000 frames, 8 GiB, 8,847,360 pixels per picture and 5,000 shots. MP4, MOV and M4V only. A long audio tail, missing timestamps or uneven timing can prevent an accurate map. The player needs a browser that can decode the same file. A shareable timing report reveals shot lengths. A notes file also identifies the exact video by a digest.
+
 ## Keep a thought
 
 Press M over the picture to mark the current frame. Go somewhere else. **Compare with playhead** links that second frame to the original note. Shift and the arrow keys go by shot, arrows alone by frame. Space plays or pauses when focus is on the page. The F box accepts frame numbers starting at 0.
@@ -34,6 +56,8 @@ From a trusted checkout, use Python 3.10+ and Node 22+. No package install.
 ```sh
 python -I -B build.py --check
 python -I -B test_trace.py
+python -I -B test_codec.py
+python -I -B test_find_cuts.py
 node --test src/notes.test.cjs src/print-identity.test.cjs
 ```
 
