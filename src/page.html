@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; media-src blob:; style-src 'unsafe-inline'; script-src @@HASHES@@">
+<title>First Light · Cut Notes</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header class="top">
+  <div class="wordmark">
+    <svg width="35" height="32" viewBox="0 0 35 32" fill="currentColor" aria-hidden="true">
+      <path d="M3 17a14.5 14.5 0 1 1 29 0Z M0 19h35v2H0z M5 23h25v2H5z M11 27h13v2H11z"/>
+    </svg>
+    First Light <span>Cut Notes</span>
+  </div>
+  <nav aria-label="Files">
+    <select aria-label="Choose a film or cut map" id="library"></select>
+    <button id="open">Open video</button>
+    <button id="help" aria-label="Help and keyboard shortcuts" title="Help and keyboard shortcuts">?</button>
+  </nav>
+</header>
+<main>
+  <div class="layout">
+    <section class="bench" aria-label="Film">
+      <div class="screen" id="screen">
+        <canvas id="picture" width="960" height="540" aria-label="Last train, a silent animation of an evening commute"></canvas>
+        <video id="movie" controls playsinline hidden></video>
+        <div id="paper" hidden>
+          <div class="kicker" id="mapHead"></div>
+          <p id="mapMove"></p>
+          <div id="mapDesc"></div>
+          <button id="link">Link matching video</button>
+        </div>
+        <button id="centrePlay" class="disc" aria-label="Play Last train" title="Play Last train">
+          <svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z"/></svg>
+        </button>
+      </div>
+
+      <div class="readout">
+        <div><span id="shot"></span> <span id="movement"></span></div>
+        <time id="clock"></time>
+      </div>
+      <div class="track">
+        <div id="segments" aria-hidden="true"></div>
+        <div id="marks" aria-hidden="true"></div>
+        <div id="needle"></div>
+        <input id="seek" type="range" min="0" value="0" aria-label="Scrub by frame">
+      </div>
+      <div class="transport">
+        <label class="position">F<input id="frame" type="number" aria-label="Go to frame" min="0" step="1" value="0"></label>
+        <div class="controls">
+          <button id="prev" title="Previous shot (Shift + Left)" aria-label="Previous shot">
+            <svg viewBox="0 0 24 24"><path d="M5 5h2v14H5z M19 5 8 12l11 7z"/></svg>
+          </button>
+          <button id="minus" title="One frame back (Left)" aria-label="One frame back">
+            <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <button id="play" aria-label="Play" title="Play or pause (Space)">
+            <svg viewBox="0 0 24 24"><path id="glyph" d="M6 3 21 12 6 21Z"/></svg>
+          </button>
+          <button id="plus" title="One frame forward (Right)" aria-label="One frame forward">
+            <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <button id="next" title="Next shot (Shift + Right)" aria-label="Next shot">
+            <svg viewBox="0 0 24 24"><path d="M17 5h2v14h-2z M5 5l11 7-11 7z"/></svg>
+          </button>
+        </div>
+        <button id="mark" class="hot" title="Mark this frame (M)"><span>＋ </span>Mark</button>
+      </div>
+      <div class="smallprint"><span id="position"></span><span id="length"></span></div>
+      <div class="gridtools">
+        <details id="overview"><summary>Shot list</summary><div id="shotList"></div></details>
+        <details id="jump"><summary>Go to a time</summary>
+          <div class="row">
+            <label>Seconds<input id="seconds" type="number" value="0" min="0" step="any"></label>
+            <button id="timeJump">Go</button>
+          </div>
+          <p id="converted"></p>
+        </details>
+      </div>
+      <p id="warning" hidden></p>
+    </section>
+
+    <aside>
+      <div class="kicker" id="kind"></div>
+      <h1 id="filmTitle"></h1>
+      <section id="recut" hidden>
+        <p>Move the first cut. Which one would you keep?</p>
+        <div id="joins" class="strip" role="group" aria-label="First cut">
+          <button data-join="60" aria-label="Cut half a second earlier">Earlier</button>
+          <button data-join="72" aria-label="Original cut at three seconds">Original</button>
+          <button data-join="84" aria-label="Cut half a second later">Later</button>
+        </div>
+        <div class="joinLine">
+          <button id="playCut">▶ &nbsp;Play the cut</button>
+          <span id="joinLabel"></span>
+        </div>
+      </section>
+      <section id="lesson" hidden>
+        <p id="study"></p>
+        <button id="jumpStudy">Go to this shot</button>
+      </section>
+      <section id="videoInfo" hidden>
+        <p id="clipInfo"></p>
+        <button id="detach">Close video</button>
+      </section>
+
+      <section class="notebook">
+        <div class="row spread"><h2>Marks <span id="count"></span></h2><button id="loadNotes">Load notes</button></div>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+        <div id="pins"></div>
+        <p id="empty">Mark a frame to leave a note. Press M or use the button under the picture.</p>
+        <div id="form" hidden>
+          <div class="row spread"><button id="back"></button><button id="remove">Remove</button></div>
+          <label>Your reading<textarea id="note" rows="3" placeholder="What caught your eye?"></textarea></label>
+          <div class="row">
+            <button id="connect">Compare with playhead</button>
+            <button id="related" hidden></button>
+            <button id="disconnect" aria-label="Unlink second frame" hidden>×</button>
+          </div>
+          <p id="relation" hidden></p>
+          <details id="more"><summary>Evidence and questions</summary>
+            <label>Evidence<textarea rows="2" id="evidence"></textarea></label>
+            <label>Open question<textarea rows="2" id="question"></textarea></label>
+          </details>
+          <details id="duet"><summary>Compare two readings</summary>
+            <p>Leave the names off. A second reader can pick one before they see the order.</p>
+            <label>First<textarea id="first" rows="2"></textarea></label>
+            <label>Second<textarea id="second" rows="2"></textarea></label>
+            <button id="shuffle">Shuffle and hide</button>
+            <p id="result"></p>
+          </details>
+          <div class="row actions">
+            <button id="card">View card</button><button id="save">Save notes</button>
+          </div>
+        </div>
+        <button id="brief">Timing for an agent ↗</button>
+      </section>
+      <p id="saved"></p>
+    </aside>
+  </div>
+  <p role="status" id="status"></p>
+  <footer>First Light 2.0 <span>Offline · Save notes before closing</span></footer>
+</main>
+
+<dialog id="picker" aria-labelledby="openTitle">
+  <button class="close" aria-label="Close">×</button>
+  <h2 id="openTitle">Open video</h2>
+  <p id="fileHelp"></p>
+  <label>Video file<input type="file" id="file" accept="video/*"></label>
+  <div id="parameters">
+    <label>Frames per second<select id="rate"></select></label>
+    <label>Shot starts in frames · optional<textarea id="cuts" rows="3" maxlength="60000" placeholder="0, 72, 132, 192"></textarea></label>
+  </div>
+  <label id="confirmPrint" hidden><input type="checkbox" id="affirm"> This is the edit the map describes.</label>
+  <p id="loading" role="status"></p>
+  <button id="accept" class="hot">Open</button>
+</dialog>
+<dialog id="choice" aria-labelledby="pickTitle">
+  <h2 id="pickTitle">Which reading fits?</h2>
+  <div class="readings"><div><h3>A</h3><p id="one"></p></div><div><h3>B</h3><p id="two"></p></div></div>
+  <div class="row" id="options">
+    <button data-pick="A">A</button><button data-pick="B">B</button><button data-pick="neither">Neither</button>
+  </div>
+  <button class="close" aria-label="Cancel comparison">×</button>
+</dialog>
+<dialog id="copy" aria-labelledby="copyTitle">
+  <button class="close" aria-label="Close">×</button>
+  <h2 id="copyTitle"></h2>
+  <p id="scope"></p>
+  <textarea id="out" aria-label="Text to share" rows="11" readonly></textarea>
+  <button id="copyNow" class="hot">Copy text</button>
+  <p id="copied" role="status"></p>
+</dialog>
+<dialog id="tips" aria-labelledby="tipsTitle">
+  <button class="close" aria-label="Close">×</button>
+  <h2 id="tipsTitle">First Light</h2>
+  <p>Try the three cuts of <em>Last train</em>. Each has its own notes. The other eight films come as shot maps. You can play their timing or link your own matching print.</p>
+  <p>Space plays. Left and right step a frame. Hold Shift to jump shots. M makes a mark. The F box goes to a frame, counted from zero.</p>
+  <p>Leave the marked frame, find another and choose <b>Compare with playhead</b>. A card keeps the pair. Timing for an agent leaves out your writing.</p>
+  <p>Use <b>Save notes</b> for a JSON file of every mark on this version. Use <b>Load notes</b> to reopen it as a separate copy. Video notes need the same file. Your browser may ask where to save.</p>
+  <p>A local video stays on this device. A duration match alone can’t establish the right cut. Frame numbers follow the map or your chosen rate. Browser playback and seeking are approximate.</p>
+</dialog>
+@@SCRIPTS@@
+</body>
+</html>

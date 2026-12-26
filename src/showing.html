@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A silent film you can recut in your browser. Drawn in code for First Light.">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src @@HASHES@@">
+<link rel="icon" href="data:,">
+<title>Last train · First Light</title>
+<style>
+* {box-sizing:border-box}
+body{margin:0;background:#131518;color:#f3ede1;font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:min(1040px,122vh);min-width:min(600px,100%);margin:auto;padding:clamp(14px,3vh,36px) 20px}
+header,footer,.row,.tools,.actions,.recut{display:flex;align-items:center;gap:14px}
+header,footer,.row{justify-content:space-between}
+header{margin:0 0 clamp(14px,2.4vh,26px)}
+h1{font:normal clamp(2.2rem,4.9vh,3.5rem)/1.1 Georgia,serif;letter-spacing:-.05em;margin:0}
+header span,output{color:#b0b4ba;font: .83rem/1.5 ui-monospace,Consolas,monospace}
+header span{text-align:right}
+canvas{display:block;width:100%;height:auto;border-radius:8px}
+#screen{position:relative}
+button{font:inherit;color:inherit;background:transparent;cursor:pointer;border:1px solid #4a4c50;border-radius:6px;padding:9px 17px;font-size:.94rem}
+button:hover{background:#2a2d32}
+button[aria-pressed=true]{color:#1e1d1a;background:#ffb479;border-color:#ffb479}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #96dfd4;outline-offset:3px}
+#go{display:flex;align-items:center;justify-content:center;position:absolute;inset:0;width:100%;background:none;border:none}
+#go span{display:block;width:64px;height:64px;line-height:62px;padding-left:4px;border-radius:50%;background:#0f151ad4;color:#fff;border:1px solid #fff9;font-size:23px}
+#go:hover span{background:#060708e0}
+#go span[hidden]{display:none}
+#scrub{display:block;width:100%;margin:11px 0;accent-color:#ffb479;cursor:ew-resize}
+.tools button{padding:6px 9px;border-color:transparent}
+.tools button:hover{border-color:#515358}
+#play{padding-left:0;color:#ffbf90;min-width:5em;text-align:left}
+.tools{gap:3px}
+.recut{margin:17px 0 0;padding-top:18px;border-top:1px solid #393b3e;justify-content:space-between}
+.actions{gap:6px}
+p{margin:0}
+small{margin-top:4px;display:block;font-size:.86rem;color:#b4b9bf}
+footer{margin-top:clamp(24px,4vh,42px);flex-wrap:wrap;font-size:.85rem;color:#a8b0b6}
+footer a{color:#c8cacf;text-underline-offset:.2em}
+footer a:hover{color:#ffb479}
+@media(max-width:700px){
+ main{padding:20px 15px}
+ header span,output{font-size:.75rem}
+ .recut{display:block}
+ .actions{margin-top:13px}
+ .actions button{padding:11px 4px;flex:1}
+ footer{margin-top:34px;justify-content:flex-start;gap:15px}
+ footer span{width:100%}
+ .tools button{padding:7px 9px}
+ #go span{width:49px;height:49px;font-size:18px;line-height:47px}
+}
+@media(max-width:380px){
+ .row{gap:4px}
+ .tools button{padding:8px 6px}
+ #play{min-width:4.2em}
+ output{text-align:right}
+}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Last train</h1><span>10.5 seconds<br>Silent · 24 fps</span></header>
+  <div id="screen">
+    <canvas id="drawing" width="960" height="540" aria-label="An animated train passes a harbour at dusk."></canvas>
+    <button id="go" aria-label="Play Last train"><span>▶</span></button>
+  </div>
+  <noscript>Turn on JavaScript to play this short or read <a href="https://github.com/NexumCorpus/First-Light/blob/main/TRACE.md">the timing example</a>.</noscript>
+  <input id="scrub" type="range" value="0" min="0" max="251" aria-label="Go to frame">
+  <div class="row">
+    <div class="tools">
+      <button id="play">Play</button>
+      <button id="prev" aria-label="Previous frame">←</button>
+      <button id="next" aria-label="Next frame">→</button>
+      <button id="start" title="From the start">Restart</button>
+    </div>
+    <output id="clock" aria-live="off">F0</output>
+  </div>
+  <div class="recut">
+    <div><p>Where would you cut?</p><small>Move the first cut by half a second and watch it back.</small></div>
+    <div class="actions" role="group" aria-label="First cut">
+      <button data-join="60" aria-pressed="false">Earlier</button>
+      <button data-join="72" aria-pressed="true">Original</button>
+      <button data-join="84" aria-pressed="false">Later</button>
+    </div>
+  </div>
+  <footer>
+    <span>Drawn in code for First Light</span>
+    <a href="https://github.com/NexumCorpus/First-Light/releases/latest/download/workbench.html">Get the offline player ↓</a>
+    <a href="https://github.com/NexumCorpus/First-Light">View on GitHub</a>
+  </footer>
+</main>
+@@SCRIPTS@@
+</body>
+</html>

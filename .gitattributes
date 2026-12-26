@@ -1,0 +1,4 @@
+/cuts.json text eol=lf
+/workbench.html text eol=lf
+/docs/index.html text eol=lf
+/src/* text eol=lf

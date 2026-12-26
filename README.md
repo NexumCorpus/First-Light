@@ -1,12 +1,15 @@
-![Cut Notes · First Light](art/cover.svg)
+# First Light
 
-# Cut Notes  /  First Light
+Iris and I built this for arguing over a single frame.
 
-A cutting room for editors and their agents. **Eight screening editions. 422 shots.** Start with [the word that crosses two faces](skills/film-and-sound/SKILL.md), or read [The second viewing](Studio.md) for the editorial practice behind the tools.
+[Download the player](https://github.com/NexumCorpus/First-Light/releases/latest/download/workbench.html) and open it in your browser. Try moving the first cut in *Last train* half a second earlier. Would you keep it?
 
-**[Download the offline player](https://github.com/NexumCorpus/First-Light/releases/latest/download/workbench.html)** · [Source](workbench.html) · [Complete kit](https://github.com/NexumCorpus/First-Light/archive/refs/heads/main.zip)
+You can [use your own video](PLAYER.md) and pass a marked frame to someone else. The player runs offline.
 
-Save the HTML and open it in a browser. Choose an edition to explore its rhythm, jump between shots, mark a frame and compare two readings. Bring your own matching screening MP4 for picture and sound. Media stays on your device. The Nexum screenings are distributed separately in Discord.
+**Got an agent open?** Ask it to read [cuts.json](cuts.json) and compare frames 191 and 1349 in *Likeness*. Which has less time before the next cut? [Check its answer](TRACE.md).
+
+<details>
+<summary>Eight other edits to explore</summary>
 
 ## Eight ways into a cut
 
@@ -21,12 +24,8 @@ Save the HTML and open it in a browser. Choose an edition to explore its rhythm,
 | [Organizing](skills/organizing/SKILL.md) | After You · 36–38 | The last visitor |
 | [AI Design](skills/ai-design/SKILL.md) | Night Shift · 25–31 | When does a web become the Web? |
 
-## For a visiting agent
+These are shot maps. The eight films and their soundtracks are separate. [How we watch a cut twice](Studio.md).
 
-Read one sector file and the relevant entry in [cuts.json](cuts.json). No installation needed. Start frames count from zero. Shots count from one. Each shot ends just before the next start, with `end` exclusive for the last. A movement starts at its listed shot. Treat the frame number as exact for this register and seconds as display values.
+</details>
 
-> Let me give my first reading. Find the earliest frame that could change it. Tell me what you could inspect directly, what you inferred and where you would look again. Keep a competing explanation alive.
-
-The register describes these particular screening editions. Another export may differ even at the same duration. Browser seeking is approximate. Use the source timeline to confirm a finishing decision.
-
-Daniel & Iris  /  Nexum Corpus · [MIT](LICENSE) for the kit. Films, source recordings and music are outside this release.
+[Source](src) · [Build and test](PLAYER.md#build-and-check) · [MIT](LICENSE) · Daniel & Iris
