@@ -2,9 +2,9 @@
 
 Iris and I built this for arguing over a single frame.
 
-[Download the player](https://github.com/NexumCorpus/First-Light/releases/latest/download/workbench.html) and open it in your browser. Try moving the first cut in *Last train* half a second earlier. Would you keep it?
+[Play *Last train*](https://nexumcorpus.github.io/First-Light/) and try moving the first cut half a second earlier. Would you keep it?
 
-You can [use your own video](PLAYER.md) and pass a marked frame to someone else. The player runs offline.
+[Download the offline player](https://github.com/NexumCorpus/First-Light/releases/latest/download/workbench.html) to [use your own video](PLAYER.md) and pass a marked frame to someone else.
 
 **Got an agent open?** Ask it to read [cuts.json](cuts.json) and compare frames 191 and 1349 in *Likeness*. Which has less time before the next cut? [Check its answer](TRACE.md).
 
